@@ -1,0 +1,52 @@
+@import url('../design-system.css');
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 420px;
+  margin: 32px auto 4px;
+  padding: 12px;
+  background: var(--subtle);
+  border-radius: 18px;
+}
+.pad {
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  color: white;
+  font-size: 28px;
+  font-weight: 400;
+  box-shadow: none;
+  transition:
+    filter 0.14s,
+    box-shadow 0.14s;
+}
+.pad:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.green,
+.green:hover {
+  background: #247853;
+}
+.blue,
+.blue:hover {
+  background: #306baf;
+}
+.orange,
+.orange:hover {
+  background: #ab5526;
+}
+.purple,
+.purple:hover {
+  background: #7854a0;
+}
+.pad.active {
+  filter: brightness(1.65);
+  border-color: #fff;
+  box-shadow: none;
+}
+.sound-label {
+  flex-direction: row;
+  align-items: center;
+}

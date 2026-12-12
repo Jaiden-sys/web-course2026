@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лабораторная 6: Змейка / Держите курс. Пальцев Вячеслав, группа 11."
+    />
+    <title>Змейка / Держите курс · Практикум</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="controller.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar"><a href="../">ВП / Практикум</a><span>Работа 06 · 2026</span></header>
+    <main>
+      <p class="eyebrow">Canvas / Классическая аркада</p>
+      <h1>Держите курс.</h1>
+      <p class="lead">
+        Собирайте яблоки. Избегайте стен и собственного хвоста. Управление — стрелками клавиатуры
+        или кнопками под полем.
+      </p>
+      <section class="panel">
+        <div class="row">
+          <button id="restart">Начать заново</button
+          ><button id="pause" class="secondary">Пауза</button>
+          <p id="score" class="stats">Счёт: 0</p>
+        </div>
+        <p id="status" role="status" aria-live="polite">Игра идёт.</p>
+        <canvas
+          id="game"
+          width="400"
+          height="400"
+          tabindex="0"
+          aria-label="Поле змейки 20 на 20 клеток"
+          >Ваш браузер не поддерживает Canvas.</canvas
+        >
+        <nav class="direction-controls" aria-label="Направление">
+          <button data-direction="up" aria-label="Вверх">↑</button
+          ><button data-direction="left" aria-label="Влево">←</button
+          ><button data-direction="down" aria-label="Вниз">↓</button
+          ><button data-direction="right" aria-label="Вправо">→</button>
+        </nav>
+      </section>
+    </main>
+    <footer class="page-footer">
+      Пальцев Вячеслав Витальевич · Группа 11
+      <a href="https://github.com/sunspal2025/web-course-2026">Исходный код ↗</a>
+    </footer>
+  </body>
+</html>

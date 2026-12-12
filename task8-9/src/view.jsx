@@ -53,7 +53,7 @@ export default function TodoView({
           <TodoList tasks={visible} onToggle={toggle} onDelete={remove} />
         </section>
       </main>
-      <footer className="page-footer">Пальцев Вячеслав · Группа 11</footer>
+      <footer className="page-footer">Елисеев Роман · Группа 11</footer>
     </>
   );
 }

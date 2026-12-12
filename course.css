@@ -1,0 +1,341 @@
+@import url('./design-system.css');
+.portfolio {
+  width: 100%;
+  margin: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand .brand-mark {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+}
+.brand span {
+  color: #fff;
+}
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.topbar nav a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.portfolio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 64px 20px 0;
+  background: #fff;
+  color: #1d1d1f;
+  gap: 40px;
+}
+.intro {
+  width: min(100%, 980px);
+}
+.intro .eyebrow {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+.intro h1 {
+  font-size: clamp(34px, 5.4vw, 56px);
+  font-weight: 600;
+  margin: 0 0 20px;
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+}
+.title-dot {
+  display: none;
+}
+.role {
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 400;
+  margin: 0 auto 20px;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+}
+.role span {
+  color: #1d1d1f;
+}
+.intro-copy {
+  color: #62626b;
+  font-size: 17px;
+  max-width: 540px;
+  margin: 0 auto 24px;
+  line-height: 1.47;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 17px;
+}
+.hero-actions .secondary-link {
+  border: 1px solid #0066cc;
+  color: #0066cc;
+  padding: 11px 22px;
+  border-radius: 9999px;
+}
+.hero-actions .secondary-link:hover {
+  background: #0066cc;
+  color: #fff;
+}
+.hero-portrait {
+  margin: 0;
+  width: min(100%, 480px);
+}
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 0%;
+  border: 0;
+  border-radius: 0;
+}
+.hero-portrait figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  font-size: 12px;
+  color: #62626b;
+}
+.hero-portrait figcaption > span:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hero-portrait strong {
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.status-dot,
+.caption-arrow {
+  display: none;
+}
+.focus-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin: 0;
+  padding: 48px max(24px, calc((100% - 980px) / 2));
+  background: #f5f5f7;
+}
+.focus-strip article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 200px;
+  text-align: center;
+}
+.focus-strip .eyebrow {
+  font-size: 12px;
+  font-weight: 400;
+  color: #62626b;
+}
+.focus-strip strong {
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.project-collection {
+  margin: 0;
+  padding: 64px 12px 12px;
+  background: #fff;
+}
+.collection-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  margin: 0 auto 48px;
+  padding: 0 16px;
+  max-width: 980px;
+}
+.collection-header h2 {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  margin: 12px 0;
+}
+.collection-header > p {
+  color: #62626b;
+  margin: 0;
+  font-size: 14px;
+}
+.works {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 300px;
+  padding: 48px 24px;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #f5f5f7;
+  --tile-ink: #1d1d1f;
+  color: var(--tile-ink);
+  --tile-link: #0066cc;
+}
+.work:nth-child(4n + 2),
+.work:nth-child(4n + 3) {
+  background: #272729;
+  --tile-ink: #fff;
+  color: var(--tile-ink);
+  --tile-link: #2997ff;
+}
+.work:hover {
+  color: var(--tile-ink);
+  box-shadow: none;
+}
+.work-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.work-number {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.work-arrow {
+  display: none;
+}
+.work-kind {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.work h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.work-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  color: var(--tile-link);
+  padding-top: 8px;
+}
+.work:hover .work-bottom {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.work-preview {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: contain;
+  object-position: center;
+  margin-top: 24px;
+  border-radius: 0;
+}
+.contact-card {
+  margin: 0;
+  padding: 80px 24px;
+  text-align: center;
+  background: #252527;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+}
+.contact-card .eyebrow,
+.contact-card p:not(.eyebrow) {
+  color: #ccc;
+}
+.contact-card h2 {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  margin: 16px 0 24px;
+}
+.contact-card > a {
+  margin: 12px;
+}
+.contact-card .secondary-link {
+  color: #2997ff;
+}
+@media (min-width: 768px) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work {
+    min-height: 340px;
+    padding: 64px 40px;
+  }
+  .work:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Interaction depth comes from movement, without adding shadows to the gallery. */
+.work {
+  overflow: clip;
+}
+.work-preview {
+  transition: transform 420ms var(--motion-ease);
+}
+.work-bottom span {
+  display: inline-block;
+  transition: transform 220ms var(--motion-ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work:hover .work-preview {
+    transform: translateY(-4px) scale(1.015);
+  }
+  .work:hover .work-bottom span {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: page-arrive 520ms var(--motion-ease) both;
+  }
+  .intro > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .intro > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .intro > :nth-child(4) {
+    animation-delay: 130ms;
+  }
+  .intro > :nth-child(5) {
+    animation-delay: 170ms;
+  }
+}

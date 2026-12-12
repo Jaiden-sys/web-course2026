@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лабораторная 7: Поток / Лента заметок. Пальцев Вячеслав, группа 11."
+    />
+    <title>Поток / Лента заметок · Практикум</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="controller.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar"><a href="../">ВП / Практикум</a><span>Работа 07 · 2026</span></header>
+    <main>
+      <p class="eyebrow">Чтение / JSONPlaceholder</p>
+      <h1>Один пост.<br />Новая мысль.</h1>
+      <p class="lead">
+        Лента загружает по десять заметок. Поиск работает по заголовкам уже загруженных публикаций.
+      </p>
+      <label for="search"
+        >Поиск по заголовку<input id="search" type="search" placeholder="Введите слово…"
+      /></label>
+      <p id="count" class="stats" aria-live="polite"></p>
+      <section id="posts" class="posts" aria-label="Публикации"></section>
+      <p id="empty" class="muted" hidden>Совпадений среди загруженных постов нет.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="retry" hidden>Повторить загрузку</button>
+      <div id="sentinel" aria-hidden="true"></div>
+    </main>
+    <footer class="page-footer">
+      Пальцев Вячеслав Витальевич · Группа 11
+      <a href="https://github.com/sunspal2025/web-course-2026">Исходный код ↗</a>
+    </footer>
+  </body>
+</html>

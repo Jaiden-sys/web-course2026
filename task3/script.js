@@ -10,7 +10,7 @@ const filtersBox = document.getElementById('filters');
 const list = document.getElementById('task-list');
 const counter = document.getElementById('counter');
 
-//Отрисовка
+
 function getVisibleTasks() {
   return tasks.filter(function (task) {
     if (currentFilter === 'active') return !task.completed;

@@ -1,0 +1,12 @@
+Проверка 2026-12-06
+npm test: PASS
+Jest: 15 passed
+Vitest/React Testing Library: 15 passed
+Node models/API/SQLite: 10 passed
+Cucumber + Playwright Chromium: 5 scenarios passed, 44 steps passed
+
+Сценарии: task14/features/todo.feature
+Шаги: task14/features/steps/todo.mjs
+Сервер/браузер/изоляция/cleanup: task14/features/support/hooks.mjs
+HTML-отчёт генерируется при запуске в test-results/bdd-report.html.
+Проверки выполнялись на текущем React Todo, без моков UI и API.

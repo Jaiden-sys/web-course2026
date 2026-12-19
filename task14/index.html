@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лабораторная 14: Тестирование приложения. Пальцев Вячеслав, группа 11."
+    />
+    <title>Тестирование приложения · Практикум</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar"><a href="../">ВП / Практикум</a><span>Работа 14 · 2026</span></header>
+    <main>
+      <p class="eyebrow">Лабораторная 14</p>
+      <h1>Тестирование приложения</h1>
+      <section class="panel">
+        <h2>Запуск и проверка</h2>
+        <p>
+          Из корня репозитория: npm ci, установить Chromium по инструкции ниже, затем npm test. Jest
+          проверяет игровую логику; Vitest и React Testing Library проверяют компоненты Todo и
+          сортировку. Cucumber + Playwright запускают BDD-сценарии в настоящем браузере.
+        </p>
+        <h3>BDD: проверка поведения пользователя</h3>
+        <p>Один раз установить зависимости и браузер:</p>
+        <pre><code>npm ci
+npm run bdd:install --workspace=task14</code></pre>
+        <p>Запуск только BDD (сервер поднимается автоматически):</p>
+        <pre><code>npm run test:bdd</code></pre>
+        <p>
+          Все тесты, включая BDD: <code>npm test</code>. HTML-отчёт после запуска:
+          <code>test-results/bdd-report.html</code>.
+        </p>
+        <p><a href="features/todo.feature">Сценарии Given / When / Then на русском ↗</a></p>
+        <a href="https://github.com/sunspal2025/web-course-2026/tree/main/task14">Код и README ↗</a>
+      </section>
+    </main>
+    <footer class="page-footer">
+      Пальцев Вячеслав Витальевич · Группа 11
+      <a href="https://github.com/sunspal2025/web-course-2026">Исходный код ↗</a>
+    </footer>
+  </body>
+</html>

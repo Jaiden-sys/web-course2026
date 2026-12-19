@@ -1,0 +1,60 @@
+<header class="topbar"><a href="../../">ВП / Практикум</a><span>Работы 15–16 · Angular</span></header>
+<main>
+  <p class="eyebrow">Angular / Компоненты и сервисы</p>
+  <h1>Всё начинается<br />с одного шага.</h1>
+  <p class="lead">Тот же список задач. Другой подход к архитектуре.</p>
+  <section class="panel" aria-label="Задачи">
+    <form (ngSubmit)="add()" novalidate>
+      <label for="task-input">Новая задача</label
+      ><input
+        id="task-input"
+        name="task"
+        [(ngModel)]="text"
+        maxlength="500"
+        placeholder="Что нужно сделать?"
+        [attr.aria-invalid]="!!error"
+        aria-describedby="error"
+      /><button>Добавить</button>
+    </form>
+    <p id="error" class="error" role="alert">{{ error }}</p>
+    <nav class="filters" aria-label="Фильтр задач">
+      <button type="button" (click)="setFilter('all')" [attr.aria-pressed]="filter === 'all'">
+        Все</button
+      ><button
+        type="button"
+        (click)="setFilter('active')"
+        [attr.aria-pressed]="filter === 'active'"
+      >
+        Активные</button
+      ><button
+        type="button"
+        (click)="setFilter('completed')"
+        [attr.aria-pressed]="filter === 'completed'"
+      >
+        Завершённые
+      </button>
+    </nav>
+    <p class="stats" aria-live="polite">
+      Осталось: {{ todos.tasks.length - completed }}, Выполнено: {{ completed }}
+    </p>
+    <p *ngIf="visible.length === 0" class="empty">В этом списке пока нет задач.</p>
+    <ul class="list">
+      <li *ngFor="let task of visible; trackBy: trackById" [class.completed]="task.completed">
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          (change)="toggle(task.id)"
+          [attr.aria-label]="'Выполнено: ' + task.text"
+        /><span class="text">{{ task.text }}</span
+        ><button
+          class="secondary"
+          (click)="remove(task.id)"
+          [attr.aria-label]="'Удалить: ' + task.text"
+        >
+          Удалить
+        </button>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer class="page-footer">Пальцев Вячеслав · Группа 11 <a href="../defense/">Материалы защиты ↗</a></footer>

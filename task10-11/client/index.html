@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лабораторная 11: Zen-Money / Фильтры. Пальцев Вячеслав, группа 11."
+    />
+    <title>Zen-Money / Фильтры · Практикум</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body data-enhanced="true">
+    <header class="topbar"><a href="../../">ВП / Практикум</a><span>Работы 10–11 · Express + SQLite</span></header>
+    <main>
+      <p class="eyebrow">Zen / Money</p>
+      <h1>Деньги под<br />вашим контролем.</h1>
+      <p class="lead">Доходы, расходы и ясная картина ваших финансов.</p>
+      <p id="connection" class="muted">Подключение к Express + SQLite на localhost:3001…</p>
+      <p id="message" role="status" aria-live="polite"></p>
+      <button id="reload" class="secondary">Обновить данные</button>
+      <section id="summary" class="summary" aria-label="Сводка"></section>
+      <section class="panel">
+        <h2 id="form-title">Новая операция</h2>
+        <form id="transaction-form" novalidate>
+          <label
+            >Сумма, ₽<input
+              name="amount"
+              type="number"
+              step="0.01"
+              min="0.01"
+              required
+              aria-describedby="form-error" /></label
+          ><label
+            >Тип<select name="type">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select></label
+          ><label>Категория<select name="categoryId" required></select></label
+          ><label>Дата<input name="date" type="date" required /></label
+          ><label class="wide"
+            >Комментарий<input
+              name="comment"
+              type="text"
+              maxlength="500"
+              placeholder="За что эта операция?"
+          /></label>
+          <p id="form-error" class="error wide" role="alert"></p>
+          <div class="row wide">
+            <button id="save">Добавить операцию</button
+            ><button id="cancel" type="button" class="secondary" hidden>Отменить правку</button>
+          </div>
+        </form>
+      </section>
+      <section id="advanced" hidden class="panel">
+        <h2>Фильтры и настройки</h2>
+        <form id="filters">
+          <label
+            >Тип<select name="type">
+              <option value="all">Все</option>
+              <option value="income">Доходы</option>
+              <option value="expense">Расходы</option>
+            </select></label
+          ><label
+            >Категория<select name="category">
+              <option value="all">Все</option>
+            </select></label
+          ><label>С<input type="date" name="from" /></label
+          ><label>По<input type="date" name="to" /></label
+          ><label
+            >Тема<select name="theme">
+              <option value="dark">Тёмная</option>
+              <option value="light">Светлая</option>
+            </select></label
+          ><button type="button" id="reset" class="secondary">Сбросить фильтры</button>
+        </form>
+        <p id="filter-error" class="error" role="alert"></p>
+        <h2>Новая категория</h2>
+        <form id="category-form">
+          <label>Название<input name="name" required maxlength="60" /></label
+          ><label
+            >Тип<select name="type">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select></label
+          ><button>Создать категорию</button>
+        </form>
+      </section>
+      <section>
+        <h2>Операции <span id="visible-count" class="muted"></span></h2>
+        <ul id="transactions" class="list"></ul>
+        <p id="empty" class="muted" hidden>Операций пока нет.</p>
+      </section>
+    </main>
+    <footer class="page-footer">
+      Пальцев Вячеслав Витальевич · Группа 11
+      <a href="https://github.com/sunspal2025/web-course-2026">Исходный код ↗</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лабораторная 16: От идеи к приложению. Пальцев Вячеслав, группа 11."
+    />
+    <title>От идеи к приложению · Практикум</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar"><a href="../../">ВП / Практикум</a><span>Работа 16 · 2026</span></header>
+    <main>
+      <p class="eyebrow">Итоговый проект / План защиты · 5–7 минут</p>
+      <h1>Финансовая ясность.<br />От DOM до Next.js.</h1>
+      <p class="lead">Zen-Money · Пальцев Вячеслав Витальевич · Группа 11</p>
+      <nav class="row" aria-label="Разделы защиты">
+        <a href="#demo">Демонстрация</a><a href="#architecture">Архитектура</a
+        ><a href="#questions">Вопросы</a>
+      </nav>
+      <section class="panel" id="demo">
+        <p class="eyebrow">01 / 0:00–3:00</p>
+        <h2>Показать работающий сценарий</h2>
+        <ol>
+          <li>Открыть Zen-Money, показать доходы, расходы и баланс.</li>
+          <li>Добавить расход, открыть его подробности, изменить сумму.</li>
+          <li>Показать статистику и удалить тестовую операцию.</li>
+          <li>Отключить сеть в DevTools: показать обработку ошибки запроса.</li>
+        </ol>
+        <p>
+          Локально Next.js и его API работают вместе на :3000. Для Express-версии: API :3001 и
+          клиент /task10-11/client/. Запуск описан в README.
+        </p>
+      </section>
+      <section class="panel" id="architecture">
+        <p class="eyebrow">02 / 3:00–5:00</p>
+        <h2>Объяснить устройство проекта</h2>
+        <p>
+          app/ задаёт маршруты, components/ содержит интерфейс и общий FinanceProvider, lib/api.js
+          отвечает за HTTP. Express и API Next.js используют настоящую SQLite; серверные фильтры
+          выполняются SQL-запросами.
+        </p>
+        <p>
+          Данные загружаются на клиенте. next/link переключает страницы без полной перезагрузки.
+          Динамический маршрут получает id из URL и запрашивает нужную операцию.
+        </p>
+      </section>
+      <section class="panel" id="questions">
+        <p class="eyebrow">03 / 5:00–7:00</p>
+        <h2>Вопросы, к которым стоит подготовиться</h2>
+        <details>
+          <summary>Зачем useEffect?</summary>
+          <p>
+            Чтобы синхронизировать компонент с внешним API после монтирования. Добавление операции
+            происходит в обработчике формы, а не в effect.
+          </p>
+        </details>
+        <details>
+          <summary>Почему API в отдельном модуле?</summary>
+          <p>
+            Один модуль задаёт URL, проверяет response.ok и преобразует ошибки. Компоненты не
+            повторяют детали HTTP.
+          </p>
+        </details>
+        <details>
+          <summary>Как защищено состояние при ошибке?</summary>
+          <p>
+            Список обновляется после успешного ответа сервера. При ошибке показывается сообщение, а
+            введённые данные формы сохраняются.
+          </p>
+        </details>
+        <details>
+          <summary>Чем CSR отличается от SSR и SSG?</summary>
+          <p>
+            CSR загружает данные в браузере. SSR создаёт HTML на сервере при запросе. SSG создаёт
+            HTML во время сборки; для постоянно меняющихся финансов он потребовал бы обновления.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="page-footer">
+      Пальцев Вячеслав Витальевич · Группа 11
+      <a href="https://github.com/sunspal2025/web-course-2026">Исходный код ↗</a>
+    </footer>
+  </body>
+</html>

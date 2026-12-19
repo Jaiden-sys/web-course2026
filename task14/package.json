@@ -1,0 +1,29 @@
+{
+  "name": "course-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run",
+    "test:unit": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand",
+    "test:react": "vitest run",
+    "test:bdd": "cucumber-js --config cucumber.cjs",
+    "test:bdd:headed": "BDD_HEADED=1 cucumber-js --config cucumber.cjs",
+    "bdd:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jest": "^30.2.0",
+    "jsdom": "^27.0.0",
+    "playwright": "^1.65.2",
+    "vite": "^7.3.8",
+    "vitest": "^4.0.0"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

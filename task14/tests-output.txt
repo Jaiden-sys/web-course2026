@@ -1,0 +1,68 @@
+
+> test
+> npm test --workspace=task14 && npm run test:models
+
+
+> test
+> node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run
+
+(node:321768) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        0.29 s, estimated 1 s
+Ran all test suites.
+
+ RUN  v4.1.12 /home/gpuser/web-course-2026/task14
+
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  11:58:41
+   Duration  2.56s (transform 392ms, setup 500ms, import 429ms, tests 1.39s, environment 1.63s)
+
+
+> test:models
+> node --test verification/mvc-models.test.mjs verification/finance-api.test.mjs
+
+GET /categories -> 200
+POST /categories -> 201
+POST /categories -> 400
+POST /transactions -> 201
+GET /transactions?category_id=3&type=expense&from=2026-11-01&to=2026-11-30 -> 200
+GET /transactions?category_id=3&type=income -> 200
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+GET /transactions?from=2026-12-01&to=2026-01-01 -> 400
+GET /transactions?category_id=1%20OR%201=1 -> 400
+PUT /transactions/99999 -> 404
+DELETE /transactions/99999 -> 404
+PUT /transactions/3 -> 200
+DELETE /transactions/3 -> 204
+GET /transactions/3 -> 404
+✔ Express and SQLite: full API contract, validation, SQL filters and persistence (133.919193ms)
+✔ Express serializes unexpected repository failures as HTTP 500 JSON (13.604147ms)
+(node:321869) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gpuser/web-course-2026/task12/models/finance.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gpuser/web-course-2026/task12/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Bulls and cows: invalid guesses do not mutate state; win blocks further attempts; reset (3.576371ms)
+✔ Simon: ignores playback clicks, checks order, advances exactly once and resets (0.309271ms)
+✔ Snake: grows on apple, spawns on a free cell, forbids reversal and two turns per tick (0.957017ms)
+✔ Snake: walls, body, moving tail, paused state and full-board victory (6.560295ms)
+✔ Feed: prevents overlapping requests, keeps data on HTTP failure, retries the same page and filters locally (0.768144ms)
+✔ Next finance: immutable selection, category totals, validation (10.673358ms)
+✔ Angular model: add, validate, toggle, select, remove without Angular or DOM (371.430213ms)
+✔ Snake fruit value controls score and gradual non-overlapping growth (0.684883ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.026589
